@@ -1,5 +1,16 @@
 # Homebrew tap continuity
 
+## 2026-12-24 — LidPilot 2.0.4
+
+- Generated the cask from the signed stable build 24 manifest and DMG.
+  GitHub v2.0.4 points to 9f4260849150e2382712327d49144ae96294122f.
+  Anonymous downloads of all five assets matched local SHA-256 values.
+  DMG SHA-256 `2693f0d9826122c616a65404cec8a02eafd165bffc8bcfca99796b3dcc48dcfa`.
+- Homebrew style and Ruby syntax passed. Only version, URL and hash changed.
+  Preserve the cleanup caveat and Homebrew ownership. RC1 was physically
+  tested on battery. Stable installation and upgrade are separate checks.
+  The owner approved publication and will install the cask personally.
+
 ## 2026-11-12 — LidPilot 2.0.3
 
 - Update the existing LidPilot cask to 2.0.3/build 21 after the owner authorized

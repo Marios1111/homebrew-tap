@@ -1,8 +1,8 @@
 cask "lidpilot" do
-  version "2.0.3"
-  sha256 "f8b607bf3016f5f9dd12ab067703b327093c6f054e4e01bdd472246a48f06349"
+  version "2.0.4"
+  sha256 "2693f0d9826122c616a65404cec8a02eafd165bffc8bcfca99796b3dcc48dcfa"
 
-  url "https://github.com/Marios1111/lidpilot/releases/download/v2.0.3/LidPilot-2.0.3.dmg"
+  url "https://github.com/Marios1111/lidpilot/releases/download/v2.0.4/LidPilot-2.0.4.dmg"
   name "LidPilot"
   desc "Control bounded keep-awake sessions from the menu bar"
   homepage "https://lidpilot.app/"
