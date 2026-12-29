@@ -10,21 +10,31 @@ Review [the cask](Casks/lidpilot.rb) and use its full name. Homebrew grants [tru
 brew install --cask Marios1111/tap/lidpilot
 ```
 
-## Upgrade or remove
+## Update LidPilot
 
-Homebrew cannot release a wake session or unregister LidPilot’s helper. Finish your work first and keep the lid open.
+Finish your work and keep the lid open. Turn off Agent Tasks and all sessions, wait for **Off** and resolve any [recovery warning](https://github.com/Marios1111/lidpilot/blob/main/docs/RECOVERY.md).
 
-1. Turn off Agent Tasks and all sessions. Wait for **Off**. Resolve any [recovery warning](https://github.com/Marios1111/lidpilot/blob/main/docs/RECOVERY.md) before continuing.
-2. Keep the hooks and CLI link for an upgrade. For a full uninstall, remove them while LidPilot is still installed.
-3. In **Settings → General**, turn off **Launch at login**. In **Settings → Helper & Recovery**, remove the helper if installed and wait for confirmation.
-4. Quit LidPilot normally. Follow the [cleanup guide](https://github.com/Marios1111/lidpilot/blob/main/docs/HOMEBREW.md) before replacing, reinstalling or removing the app.
+### In the app
 
-Once cleanup is complete, run the upgrade.
+Open **Settings → Updates**, choose **Sparkle** and click **Check for Updates…**. Sparkle is the default from 2.0.6, including on Homebrew installs. LidPilot respects an explicit choice of Homebrew or Manual. You decide when to install.
+
+Sparkle handles the helper and leaves Launch at login alone. It updates the app without changing your Homebrew receipt. Use only one updater per release.
+
+### With Homebrew
+
+- **Starting from 2.0.6 or later**, select **Settings → Updates → Homebrew → Copy Command & Quit**. Keep Launch at login, your hooks and the CLI link in place. LidPilot copies the command when it’s safe to quit. You run it yourself.
+- **Starting from 2.0.5 or earlier**, follow the [older replacement steps](https://github.com/Marios1111/lidpilot/blob/main/docs/HOMEBREW.md#required-cleanup-before-homebrew-removal-or-replacement) first. Disable Launch at login, remove the helper if installed, wait for confirmation and quit. Keep your hooks and CLI link.
+
+Once LidPilot quits, run this in Terminal.
 
 ```sh
 brew update && brew upgrade --cask --greedy Marios1111/tap/lidpilot
 ```
 
-Open LidPilot, enable the helper again for closed-lid modes and restore Launch at login if you use it.
+Reopen LidPilot even if there was no upgrade. After **Copy Command & Quit**, LidPilot tries to restore a previously enabled helper. macOS may ask for approval. Restore any settings you turned off by hand. Check **Helper & Recovery** before using closed-lid modes.
 
-LidPilot defaults to Homebrew for updates when it detects a Homebrew installation. You can change that choice in **Settings → Updates**. The cask has `auto_updates true` because Sparkle is available as an option. [Homebrew’s `--greedy` flag](https://docs.brew.sh/Manpage) includes the cask in the upgrade.
+The cask declares `auto_updates true` because LidPilot can update itself. [Homebrew’s `--greedy` flag](https://docs.brew.sh/Manpage) includes it in the upgrade.
+
+## Remove LidPilot
+
+Complete the [uninstall guide](https://github.com/Marios1111/lidpilot/blob/main/docs/UNINSTALL.md) before uninstalling. Homebrew cannot release a wake session or unregister the helper. Remove hooks and the CLI link while the app is installed, disable Launch at login, remove the helper and quit before you run `brew uninstall --cask lidpilot`.

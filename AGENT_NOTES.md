@@ -1,5 +1,27 @@
 # Homebrew tap continuity
 
+## 2026-12-29 — LidPilot 2.0.6 build 27
+
+- [GitHub release](https://github.com/Marios1111/lidpilot/releases/tag/v2.0.6)
+  uses `3494a4137e90dc374540f9865ce9147646caa35d`. Apple accepted the app
+  and DMG. The public DMG matches the notarized file and manifest with
+  SHA-256 `1dac15d5a6a79539f7cec0db6be9009620ec1aa2cea4c076e751cf8654a87670`.
+- Sparkle is the default even for Homebrew installs. Use one updater per
+  release. Starting with 2.0.6, **Copy Command & Quit** prepares a normal
+  Homebrew upgrade. Older versions, removal and reinstall still need
+  [manual cleanup](https://github.com/Marios1111/lidpilot/blob/main/docs/HOMEBREW.md).
+  The cask keeps `auto_updates true` and the full versioned DMG checksum.
+- The generated cask passed style and audit. Homebrew `e95048d` in a
+  disposable prefix upgraded both 2.0.4 and 2.0.5 directly to 2.0.6.
+  A fresh install and all three removals passed. The first dry run
+  timed out during index setup. Completing the isolated checkout and
+  verifying its contents fixed the fixture. The app, CLI and helper
+  matched the signed export after each install and upgrade.
+- The owner waived a physical retest only for this build. No installed
+  session, login setting or helper was changed. See the [verification
+  record](https://github.com/Marios1111/lidpilot/blob/main/docs/VERIFICATION.md)
+  for the distinction between isolated and installed testing.
+
 ## 2026-12-29 — LidPilot 2.0.5 build 26
 
 - [GitHub release](https://github.com/Marios1111/lidpilot/releases/tag/v2.0.5)
