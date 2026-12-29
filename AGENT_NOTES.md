@@ -1,5 +1,26 @@
 # Homebrew tap continuity
 
+## 2026-12-29 — LidPilot 2.0.5 build 26
+
+- [GitHub release](https://github.com/Marios1111/lidpilot/releases/tag/v2.0.5)
+  uses `c9f00b0294521c9a344b3049980c1b898f8beb34`. The app and DMG
+  were notarized and passed Gatekeeper. All five public downloads matched
+  the signing records. The DMG SHA-256 is
+  `9ad97661b8c5fabc4d63d18dc1c4a3760af2fed9050a18a6d9b874290edfa281`.
+- Homebrew treated the previous literal URL as unversioned. The generated
+  cask interpolates the version twice and keeps the full checksum.
+  Ruby syntax, Homebrew style and audit passed. The cleanup instructions
+  distinguish upgrades from removal. Use the full cask name for item trust.
+- A separate Homebrew prefix at `e95048d` verified installation of the
+  previous release, upgrade to 2.0.5, removal, fresh installation and
+  removal again. Neither app was launched. Uninstall removed the receipt
+  and item trust. An untrusted dry run could not plan an install. The full
+  install command succeeded without preexisting cask trust.
+- Physical tests were last performed on 2.0.4 RC1. The owner accepted
+  that earlier evidence for this release. The working installation was
+  left untouched. See [verification](https://github.com/Marios1111/lidpilot/blob/main/docs/VERIFICATION.md)
+  for scope and remaining test gaps.
+
 ## 2026-12-24 — LidPilot 2.0.4
 
 - Generated the cask from the signed stable build 24 manifest and DMG.
